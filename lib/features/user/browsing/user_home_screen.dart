@@ -26,18 +26,23 @@ class UserHomeScreen extends ConsumerWidget {
           child: CustomScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             slivers: [
-              // Modern Header with University Branding and Switch to Admin/Role icon
+              // Executive Blue Gradient Header with University Branding and Switch to Admin/Role icon
               SliverToBoxAdapter(
                 child: Container(
-                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 22),
-                  decoration: const BoxDecoration(
-                    color: Colors.white,
-                    border: Border(
-                      bottom: BorderSide(
-                        color: AppTheme.dividerBorder,
-                        width: 1.0,
-                      ),
+                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      colors: [Color(0xFF0F172A), Color(0xFF1E3A8A)],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
                     ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xFF0F172A).withValues(alpha: 0.15),
+                        blurRadius: 12,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -51,12 +56,16 @@ class UserHomeScreen extends ConsumerWidget {
                                 width: 44,
                                 height: 44,
                                 decoration: BoxDecoration(
-                                  color: AppTheme.softIconBg,
+                                  color: Colors.white.withValues(alpha: 0.15),
                                   borderRadius: BorderRadius.circular(12),
+                                  border: Border.all(
+                                    color: Colors.white.withValues(alpha: 0.25),
+                                    width: 1.0,
+                                  ),
                                 ),
                                 child: const Icon(
                                   Icons.school_rounded,
-                                  color: AppTheme.primaryAccent,
+                                  color: Colors.white,
                                   size: 24,
                                 ),
                               ),
@@ -69,7 +78,7 @@ class UserHomeScreen extends ConsumerWidget {
                                     style: TextStyle(
                                       fontSize: 11,
                                       fontWeight: FontWeight.w700,
-                                      color: AppTheme.secondaryText,
+                                      color: Color(0xFF93C5FD),
                                       letterSpacing: 1.1,
                                     ),
                                   ),
@@ -78,7 +87,7 @@ class UserHomeScreen extends ConsumerWidget {
                                     style: TextStyle(
                                       fontSize: 18,
                                       fontWeight: FontWeight.w800,
-                                      color: AppTheme.primaryText,
+                                      color: Colors.white,
                                       letterSpacing: -0.3,
                                     ),
                                   ),
@@ -87,13 +96,23 @@ class UserHomeScreen extends ConsumerWidget {
                             ],
                           ),
                           // Top Switch Mode Action
-                          IconButton(
-                            tooltip: 'Change Mode / Settings',
-                            icon: const Icon(
-                              Icons.swap_horiz_rounded,
-                              color: AppTheme.primaryAccent,
+                          Container(
+                            decoration: BoxDecoration(
+                              color: Colors.white.withValues(alpha: 0.15),
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(
+                                color: Colors.white.withValues(alpha: 0.25),
+                                width: 1.0,
+                              ),
                             ),
-                            onPressed: () => context.go('/'),
+                            child: IconButton(
+                              tooltip: 'Change Mode / Roles',
+                              icon: const Icon(
+                                Icons.swap_horiz_rounded,
+                                color: Colors.white,
+                              ),
+                              onPressed: () => context.go('/'),
+                            ),
                           ),
                         ],
                       ),
@@ -109,15 +128,21 @@ class UserHomeScreen extends ConsumerWidget {
                             vertical: 13,
                           ),
                           decoration: BoxDecoration(
-                            color: AppTheme.canvasBg,
+                            color: Colors.white,
                             borderRadius: BorderRadius.circular(14),
-                            border: Border.all(color: AppTheme.dividerBorder),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withValues(alpha: 0.08),
+                                blurRadius: 8,
+                                offset: const Offset(0, 2),
+                              ),
+                            ],
                           ),
                           child: const Row(
                             children: [
                               Icon(
                                 Icons.search_rounded,
-                                color: AppTheme.primaryAccent,
+                                color: Color(0xFF1E3A8A),
                                 size: 20,
                               ),
                               SizedBox(width: 12),
@@ -125,7 +150,7 @@ class UserHomeScreen extends ConsumerWidget {
                                 child: Text(
                                   'Search places, teachers or rooms...',
                                   style: TextStyle(
-                                    color: AppTheme.secondaryText,
+                                    color: Color(0xFF64748B),
                                     fontSize: 13,
                                     fontWeight: FontWeight.w500,
                                   ),
