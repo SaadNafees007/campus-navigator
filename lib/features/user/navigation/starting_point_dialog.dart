@@ -74,20 +74,18 @@ class _StartingPointDialogState extends State<StartingPointDialog> {
       } catch (_) {}
 
       // If still null (e.g. indoor / no satellites / mock), use COMSATS Wah as live fallback
-      if (position == null) {
-        position = Position(
-          latitude: CampusConstants.comsatsWahLat,
-          longitude: CampusConstants.comsatsWahLng,
-          timestamp: DateTime.now(),
-          accuracy: 5.0,
-          altitude: 0.0,
-          heading: 0.0,
-          speed: 0.0,
-          speedAccuracy: 0.0,
-          altitudeAccuracy: 0.0,
-          headingAccuracy: 0.0,
-        );
-      }
+      position ??= Position(
+        latitude: CampusConstants.comsatsWahLat,
+        longitude: CampusConstants.comsatsWahLng,
+        timestamp: DateTime.now(),
+        accuracy: 5.0,
+        altitude: 0.0,
+        heading: 0.0,
+        speed: 0.0,
+        speedAccuracy: 0.0,
+        altitudeAccuracy: 0.0,
+        headingAccuracy: 0.0,
+      );
 
       final livePoint = WaypointModel(
         lat: position.latitude,
