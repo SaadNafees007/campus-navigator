@@ -2,19 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 class AppTheme {
-  // Master Visual Specification Palette
-  static const Color canvasBg = Color(0xFFF7F9FC); // #F7F9FC
-  static const Color cardSurface = Color(0xFFFFFFFF); // #FFFFFF
-  static const Color primaryAccent = Color(
-    0xFF1D61E7,
-  ); // #1D61E7 Primary Cobalt
-  static const Color softIconBg = Color(0xFFEEF4FF); // #EEF4FF
-  static const Color secondaryPill = Color(0xFFEBF1FA); // #EBF1FA
-  static const Color primaryText = Color(0xFF0F172A); // #0F172A Slate 900
-  static const Color secondaryText = Color(0xFF64748B); // #64748B Slate 500
-  static const Color dividerBorder = Color(0xFFE2E8F0); // #E2E8F0 Slate 200
-  static const Color destructiveAction = Color(0xFFDC2626); // #DC2626
-  static const Color destructiveBg = Color(0xFFFEF2F2); // #FEF2F2
+  // Master Visual Specification Palette - Enhanced Professional Grade
+  static const Color canvasBg = Color(0xFFF8FAFC); // Slate 50 ultra clean
+  static const Color cardSurface = Color(0xFFFFFFFF); // Pure White
+  static const Color primaryAccent = Color(0xFF1E40AF); // Deeper Professional Navy-Cobalt
+  static const Color softIconBg = Color(0xFFEFF6FF); // Crisp Ice Blue (Blue 50)
+  static const Color secondaryPill = Color(0xFFF1F5F9); // Slate 100
+  static const Color primaryText = Color(0xFF0F172A); // Slate 900
+  static const Color secondaryText = Color(0xFF64748B); // Slate 500
+  static const Color dividerBorder = Color(0xFFE2E8F0); // Slate 200
+  static const Color subtleBorder = Color(0xFFF1F5F9); // Slate 100 subtle
+  static const Color destructiveAction = Color(0xFFDC2626);
+  static const Color destructiveBg = Color(0xFFFEF2F2);
 
   static const Color primaryBlue = primaryAccent;
   static const Color brandNavy = primaryText;
@@ -71,9 +70,10 @@ class AppTheme {
         backgroundColor: primaryAccent,
         foregroundColor: Colors.white,
         elevation: 0,
+        shadowColor: primaryAccent.withOpacity(0.2),
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-        textStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+        textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14, letterSpacing: 0.2),
       ),
     ),
     inputDecorationTheme: InputDecorationTheme(

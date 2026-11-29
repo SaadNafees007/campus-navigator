@@ -311,25 +311,29 @@ class UserHomeScreen extends ConsumerWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Container(
-                  width: 42,
-                  height: 42,
+                  width: 44,
+                  height: 44,
                   decoration: BoxDecoration(
                     color: accent.withValues(alpha: 0.08),
                     borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: accent.withValues(alpha: 0.15),
+                      width: 1.0,
+                    ),
                   ),
                   child: Icon(icon, color: accent, size: 22),
                 ),
                 Container(
-                  width: 26,
-                  height: 26,
+                  width: 28,
+                  height: 28,
                   decoration: BoxDecoration(
-                    color: AppTheme.canvasBg,
-                    shape: BoxShape.circle,
+                    color: AppTheme.softIconBg,
+                    borderRadius: BorderRadius.circular(8),
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.arrow_forward_rounded,
                     size: 14,
-                    color: AppTheme.secondaryText,
+                    color: accent,
                   ),
                 ),
               ],
@@ -350,13 +354,20 @@ class UserHomeScreen extends ConsumerWidget {
                     height: 1.25,
                   ),
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  '$locationCount ${locationCount == 1 ? 'place' : 'places'}',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: AppTheme.secondaryText,
-                    fontWeight: FontWeight.w500,
+                const SizedBox(height: 5),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF1F5F9),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Text(
+                    locationCount == 1 ? '1 location' : '$locationCount locations',
+                    style: const TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      color: AppTheme.secondaryText,
+                    ),
                   ),
                 ),
               ],
