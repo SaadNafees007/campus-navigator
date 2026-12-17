@@ -16,7 +16,7 @@
 - **Admin Mode (Authorized Staff)**: Control center with live statistics, full section CRUD, location CRUD, and waypoint route studio.
 - **Role Switcher**: Persistent, bidirectional toggle widget on the main navigation bar. Instant switching without application reload. Admin mode secured with PIN authorization (default demo PIN: `1234`).
 
-### 2. Admin Module (20 Marks)
+### 2. Admin Module
 - **Section CRUD**: Create unique sections (e.g., *Testing Wing*, *Academic Blocks*), rename existing sections, and perform cascading deletions to prevent orphaned records.
 - **Location CRUD**: Add, edit, and reassign locations across sections with validation for latitude/longitude, building levels, room descriptions, faculty in-charge, and search keywords.
 - **Live GPS Capture**: Single-tap GPS coordinate acquisition with COMSATS Wah fallback.
@@ -25,7 +25,7 @@
 - **Method A (GPS Route Recording)**: Sequential GPS coordinate logging while walking campus pathways.
 - **Method B (Manual Map Waypoints)**: Interactive map tap-to-place waypoints with ordering and human-readable direction step builder.
 
-### 4. User / Visitor Module (45 Marks)
+### 4. User / Visitor Module
 - **Section Browsing**: Live real-time stream of campus sections with location counters and icons. Handles empty state: `"No locations have been added to this section yet."`.
 - **Global Search**: Substring matching across room numbers, teacher names, facilities, and tags. Handles empty search state: `"No rooms, teachers, or facilities matched your search."`.
 - **Location Details Screen**: Dedicated preview with coordinates, building level, faculty details, and prominent **START NAVIGATION** CTA.
@@ -38,13 +38,13 @@
 - **Step-by-Step Directions**: Turn-by-turn guidance with previous/next step controls and progress tracking.
 - **Offline Reliability**: Bundled campus schematic view when network tiles are unavailable. Cached repository persistence ensures 100% functionality during internet interruptions.
 
-### 6. Optional AR / Camera Guidance Bonus
+### 6. AR / Camera Guidance Bonus
 - Full-screen camera preview with real-time HUD overlays:
   - Dynamic directional compass arrows pointing to the next waypoint.
   - Next waypoint label and current navigation instruction.
   - Step progression controls (`Next Point` / `Back`).
 
-### 7. UI/UX, Material 3 & Dark Mode (20 Marks)
+### 7. UI/UX, Material 3 & Dark Mode
 - Custom Material 3 theme with professional COMSATS navy and blue palette (`#0D253F` / `#1976D2`).
 - Integrated Light Mode & Dark Mode switch persisted via `SharedPreferences`.
 - Responsive layout supporting standard mobile aspect ratios (360×800 dp, 412×915 dp) in portrait and landscape orientations.
